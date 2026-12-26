@@ -137,6 +137,23 @@ async function handleWindowFocusChanged(windowId: number): Promise<void> {
 	void updateItem(tab?.url);
 }
 
+async function handlePermissionsChanged({origins}: chrome.permissions.Permissions): Promise<void> {
+	if (!origins?.length) {
+		return;
+	}
+
+	// The context menu is shared by windows; refresh it for the last focused window.
+	const [tab] = await chrome.tabs.query({
+		active: true,
+		lastFocusedWindow: true,
+	});
+
+	if (tab?.id) {
+		// eslint-disable-next-line @typescript-eslint/prefer-nullish-coalescing -- `tab.url` can be an empty string
+		await updateItem(tab.url || await getTabUrl(tab.id));
+	}
+}
+
 async function handleClick(
 	{checked, menuItemId}: chrome.contextMenus.OnClickData,
 	tab?: chrome.tabs.Tab,
@@ -239,6 +256,8 @@ export default function addPermissionToggle(options?: Options): void {
 	}
 
 	chrome.tabs.onActivated.addListener(handleTabActivated);
+	chrome.permissions.onAdded?.addListener(handlePermissionsChanged);
+	chrome.permissions.onRemoved?.addListener(handlePermissionsChanged);
 	// Chrome won't fire `onFocusChanged` if the window is clicked when a context menu is open
 	// https://github.com/fregante/webext-permission-toggle/pull/60
 	// Ignore if chrome.windows isn't defined
