@@ -124,17 +124,26 @@ async function handleTabActivated({tabId}: chrome.tabs.OnActivatedInfo): Promise
 	void updateItem(await getTabUrl(tabId) ?? '');
 }
 
-async function handleWindowFocusChanged(windowId: number): Promise<void> {
-	if (windowId === chrome.windows.WINDOW_ID_NONE) {
-		return;
-	}
-
+async function updateActiveTab(windowId?: number): Promise<void> {
 	const [tab] = await chrome.tabs.query({
 		active: true,
-		windowId,
+		...windowId === undefined ? {lastFocusedWindow: true} : {windowId},
 	});
 
-	void updateItem(tab?.url);
+	// eslint-disable-next-line @typescript-eslint/prefer-nullish-coalescing -- `tab.url` can be an empty string
+	void updateItem(tab?.id ? tab.url || await getTabUrl(tab.id) : undefined);
+}
+
+async function handleWindowFocusChanged(windowId: number): Promise<void> {
+	if (windowId !== chrome.windows.WINDOW_ID_NONE) {
+		await updateActiveTab(windowId);
+	}
+}
+
+function handlePermissionsChanged({origins}: chrome.permissions.Permissions): void {
+	if (origins?.length) {
+		void updateActiveTab();
+	}
 }
 
 async function handleClick(
@@ -154,12 +163,9 @@ async function handleClick(
 		assertUrl(url);
 		assertScriptableUrl(url);
 		const isPermissionExistsNow = await setPermission(url, checked!);
-		const isSettingWasSuccessful = isPermissionExistsNow === checked;
-		// If successful, Chrome already natively updated the context menu item.
-		if (!isSettingWasSuccessful) {
-			updateItemRaw({
-				checked: isPermissionExistsNow,
-			});
+		// Success is handled by `handlePermissionsChanged`. A denied request fires no event, so undo Chrome's native check
+		if (checked && !isPermissionExistsNow) {
+			updateItemRaw({checked: false});
 		}
 
 		if (isPermissionExistsNow && globalOptions.reloadOnSuccess) {
@@ -228,6 +234,8 @@ export default function addPermissionToggle(options?: Options): void {
 	}
 
 	chrome.tabs.onActivated.addListener(handleTabActivated);
+	chrome.permissions.onAdded.addListener(handlePermissionsChanged);
+	chrome.permissions.onRemoved.addListener(handlePermissionsChanged);
 	// Chrome won't fire `onFocusChanged` if the window is clicked when a context menu is open
 	// https://github.com/fregante/webext-permission-toggle/pull/60
 	// Ignore if chrome.windows isn't defined
