@@ -20,6 +20,16 @@ type Options = {
 	 Set a `string` to customize the message and `false` (default) to avoid the reload and its request.
 	 */
 	reloadOnSuccess?: string | boolean;
+
+	/**
+	 Additional regular permissions to request together with the host permission,
+	 for example `["webNavigation"]`. Useful when content scripts rely on
+	 `webNavigation` events to inject reliably on newly-enabled hosts.
+	 They must also be declared in the manifest's `optional_permissions` (unless already required).
+
+	 They are never automatically removed when a domain is disabled.
+	 */
+	additionalPermissions?: chrome.runtime.ManifestPermission[];
 };
 
 function assertTab(tab: chrome.tabs.Tab | undefined):
@@ -97,10 +107,13 @@ async function updateItem(url?: string): Promise<void> {
  @returns Whether the permission exists after the request/removal
  */
 async function setPermission(url: string, request: boolean): Promise<boolean> {
-	const permissionData = {
+	const permissionData: chrome.permissions.Permissions = {
 		origins: [
 			new URL(url).origin + '/*',
 		],
+		...globalOptions.additionalPermissions?.length && {
+			permissions: globalOptions.additionalPermissions,
+		},
 	};
 
 	if (request) {
@@ -117,7 +130,11 @@ async function setPermission(url: string, request: boolean): Promise<boolean> {
 		});
 	}
 
-	return chrome.permissions.contains(permissionData);
+	// Only the origin decides the toggle state. `additionalPermissions` ride along
+	// with the request but aren't its success condition.
+	return chrome.permissions.contains({
+		origins: permissionData.origins,
+	});
 }
 
 async function handleTabActivated({tabId}: chrome.tabs.OnActivatedInfo): Promise<void> {
