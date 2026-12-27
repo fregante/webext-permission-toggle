@@ -28,7 +28,7 @@ type Options = {
 	 *
 	 * They are never automatically removed when a domain is disabled.
 	 */
-	additionalPermissions?: string[];
+	additionalPermissions?: chrome.runtime.ManifestPermission[];
 };
 
 function assertTab(tab: chrome.tabs.Tab | undefined):
@@ -113,8 +113,7 @@ async function setPermission(url: string, request: boolean): Promise<boolean> {
 	};
 
 	if (globalOptions.additionalPermissions?.length) {
-		// Cast required: the manifest types only know released permission names
-		permissionData.permissions = globalOptions.additionalPermissions as chrome.runtime.ManifestPermission[];
+		permissionData.permissions = globalOptions.additionalPermissions;
 	}
 
 	if (request) {
@@ -134,7 +133,7 @@ async function setPermission(url: string, request: boolean): Promise<boolean> {
 	// Only the origin decides the toggle state. `additionalPermissions` ride along
 	// with the request but aren't its success condition.
 	return chrome.permissions.contains({
-		origins: [new URL(url).origin + '/*'],
+		origins: permissionData.origins,
 	});
 }
 
