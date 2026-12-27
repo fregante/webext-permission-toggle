@@ -234,11 +234,16 @@ footer a {
 	}
 }
 
-/* Firefox */
+/* Browser-specific elements */
 html:not(.firefox) .firefox-only,
-.firefox .chrome-only {
+html:not(.safari) .safari-only,
+.firefox .chrome-only,
+.safari .chrome-only,
+.safari .no-safari {
 	display: none;
 }
+
+/* Firefox */
 .firefox .window {
 	--highlight-color: light-dark(#75669f40, #b6aad940);
 	--border-color: light-dark(#180e3026, #f2f0f826);
@@ -322,4 +327,100 @@ html:not(.firefox) .firefox-only,
 .firefox .separator {
 	border-width: 4px 8px;
 	background-color: var(--border-color);
+}
+
+/* Safari */
+.safari .window {
+	--highlight-color: light-dark(#0a7aff, #0a6cff);
+	--text-color: light-dark(#262626, #e8e8e8);
+	--glass-shadow: 0 0 0 0.5px light-dark(#0000001a, #ffffff26), 0 1px 6px light-dark(#0000001a, #0006);
+	color-scheme: light dark;
+	color: var(--text-color);
+	background-color: light-dark(#fff, #1e1e1e);
+	border-radius: 22px;
+	border-bottom-left-radius: 0;
+	border-bottom-right-radius: 0;
+}
+.safari .titlebar {
+	display: none;
+}
+.safari .toolbar {
+	align-items: center;
+	padding: 10px 10px 10px 0;
+	background-color: light-dark(#f6f6f6, #282828);
+	border-bottom-color: light-dark(#0000001a, #000);
+	border-radius: inherit;
+	border-bottom-left-radius: 0;
+	border-bottom-right-radius: 0;
+}
+.safari .urlbar {
+	height: 32px;
+	border-radius: 0 16px 16px 0;
+	background-color: light-dark(#fff, #ffffff14);
+	box-shadow: var(--glass-shadow);
+	font-size: 12px;
+	line-height: 32px;
+	text-align: right;
+}
+.safari .urlbar::after {
+	content: 'example.com';
+	padding-right: 10px;
+}
+.safari .button-group {
+	margin-left: 7px;
+	border-radius: 16px;
+	background-color: light-dark(#fff, #ffffff14);
+	box-shadow: var(--glass-shadow);
+}
+.safari .button {
+	width: 30px;
+	height: 32px;
+	margin-left: 0;
+}
+.safari .button.focused {
+	width: 32px;
+	border-radius: 16px;
+	background-color: light-dark(#e4e4e4, #ffffff26);
+}
+.safari .button svg {
+	color: var(--text-color);
+}
+.safari .menu {
+	padding: 5px;
+	margin-right: -130px;
+	background-color: light-dark(#f7f7f7, #2c2c2c);
+	border-radius: 12px;
+	outline: none;
+	box-shadow:
+		0 0 0 0.5px light-dark(#0003, #fff3),
+		0 10px 25px 5px #0004;
+}
+.safari .menuitem {
+	padding: 4px 10px;
+	border-radius: 7px;
+}
+.safari .menuitem.focused {
+	color: #fff;
+	background-color: var(--highlight-color);
+	animation-name: safari-menuitem;
+}
+.safari .separator {
+	border-width: 5px 10px;
+	background-color: light-dark(#0000001a, #ffffff26);
+}
+
+/* macOS also changes the text color while blinking */
+@keyframes safari-menuitem {
+	from,
+	80.1%,
+	90% {
+		color: var(--text-color);
+		background-color: transparent;
+	}
+	10%,
+	80%,
+	90.1% {
+		color: #fff;
+		background-color: var(--highlight-color);
+	}
 }
