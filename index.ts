@@ -234,8 +234,8 @@ export default function addPermissionToggle(options?: Options): void {
 	}
 
 	chrome.tabs.onActivated.addListener(handleTabActivated);
-	chrome.permissions.onAdded?.addListener(handlePermissionsChanged);
-	chrome.permissions.onRemoved?.addListener(handlePermissionsChanged);
+	chrome.permissions.onAdded.addListener(handlePermissionsChanged);
+	chrome.permissions.onRemoved.addListener(handlePermissionsChanged);
 	// Chrome won't fire `onFocusChanged` if the window is clicked when a context menu is open
 	// https://github.com/fregante/webext-permission-toggle/pull/60
 	// Ignore if chrome.windows isn't defined
