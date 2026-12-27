@@ -94,7 +94,7 @@ If `true` or `string`, when the user accepts the new permission, they will be as
 
 ##### additionalPermissions
 
-Type: `string[]`
+Type: `chrome.runtime.ManifestPermission[]`
 
 Default: `[]`
 
