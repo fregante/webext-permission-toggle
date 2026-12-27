@@ -163,9 +163,9 @@ async function handleClick(
 		assertUrl(url);
 		assertScriptableUrl(url);
 		const isPermissionExistsNow = await setPermission(url, checked!);
-		// Success is handled by `handlePermissionsChanged`. A denied request fires no event, so undo Chrome's native check
-		if (checked && !isPermissionExistsNow) {
-			updateItemRaw({checked: false});
+		// Success is handled by `handlePermissionsChanged`. A denied request or failed removal fires no event, so undo Chrome's native toggle
+		if (checked !== isPermissionExistsNow) {
+			updateItemRaw({checked: isPermissionExistsNow});
 		}
 
 		if (isPermissionExistsNow && globalOptions.reloadOnSuccess) {
