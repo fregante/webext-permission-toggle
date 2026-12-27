@@ -3,7 +3,7 @@ import {isUrlPermittedByManifest} from 'webext-permissions';
 import {getMatchingPatterns} from 'webext-patterns';
 import createContextMenu, {notifyOfMissingPermissions} from 'webext-tools/create-context-menu.js';
 import getTabUrl from 'webext-tools/get-tab-url.js';
-import {alert, showErrors} from 'webext-alert';
+import {showErrorsCallback} from 'webext-alert';
 import {isScriptableUrl} from 'webext-content-scripts';
 
 const contextMenuId = 'webext-permission-toggle:add-permission';
@@ -244,9 +244,7 @@ export default function addPermissionToggle(options?: Options): void {
 		checked: false,
 		title: globalOptions.title,
 		contexts: ['action'],
-		onclick(...args) {
-			void showErrors(async () => handleClick(...args));
-		},
+		onclick: showErrorsCallback(handleClick),
 
 		// Note: This is completely ignored by Chrome #14
 		// https://github.com/w3c/webextensions/issues/755#issuecomment-2628772400

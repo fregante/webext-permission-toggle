@@ -41,7 +41,7 @@
 		"webextension"
 	],
 	"dependencies": {
-		"webext-alert": "^2.0.2",
+		"webext-alert": "^3.0.0-0",
 		"webext-content-scripts": "^3.1.0",
 		"webext-detect": "^6.1.0",
 		"webext-patterns": "^3.0.0",
