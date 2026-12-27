@@ -100,6 +100,14 @@ Default: `[]`
 
 Additional regular permissions to request together with the host permission, for example `['webNavigation']`. This is useful if your content scripts rely on `webNavigation` events to inject on newly-enabled hosts. The extra permissions are included in every request and are not removed when a domain is later disabled.
 
+These permissions must also be declared in your manifest's `optional_permissions` (unless they're already required), otherwise `chrome.permissions.request()` will reject the whole request, including the host permission:
+
+```json
+{
+	"optional_permissions": ["webNavigation"]
+}
+```
+
 ### hasRequiredPermissions()
 
 Utility function to pre-check for permissions. `addPermissionToggle` already does this internally and throws errors if the extension is misconfigured.

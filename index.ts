@@ -22,11 +22,12 @@ type Options = {
 	reloadOnSuccess?: string | boolean;
 
 	/**
-	 * Additional regular permissions to request together with the host permission,
-	 * for example `["webNavigation"]`. Useful when content scripts rely on
-	 * `webNavigation` events to inject reliably on newly-enabled hosts.
-	 *
-	 * They are never automatically removed when a domain is disabled.
+	 Additional regular permissions to request together with the host permission,
+	 for example `["webNavigation"]`. Useful when content scripts rely on
+	 `webNavigation` events to inject reliably on newly-enabled hosts.
+	 They must also be declared in the manifest's `optional_permissions` (unless already required).
+
+	 They are never automatically removed when a domain is disabled.
 	 */
 	additionalPermissions?: chrome.runtime.ManifestPermission[];
 };
@@ -110,11 +111,10 @@ async function setPermission(url: string, request: boolean): Promise<boolean> {
 		origins: [
 			new URL(url).origin + '/*',
 		],
+		...globalOptions.additionalPermissions?.length && {
+			permissions: globalOptions.additionalPermissions,
+		},
 	};
-
-	if (globalOptions.additionalPermissions?.length) {
-		permissionData.permissions = globalOptions.additionalPermissions;
-	}
 
 	if (request) {
 		await chrome.permissions.request(permissionData);
