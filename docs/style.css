@@ -197,6 +197,7 @@ footer a {
 		color: #dddddd;
 	}
 	.window {
+		--highlight-color: #4b4b4a;
 		background-color: #1f2020;
 	}
 	.titlebar {
