@@ -4,7 +4,7 @@
 
 > WebExtension module: Browser-action context menu to request permission for the current tab.
 
-- Browsers: Chrome, Firefox, and Safari
+- Browsers: Chrome and Safari (Firefox already offers this natively, so the module does nothing there)
 - Manifest: v3
 
 _This package was recently renamed from `webext-domain-permission-toggle` to `webext-permission-toggle`_

@@ -242,7 +242,8 @@ html:not(.safari) .safari-only {
 
 /* Firefox */
 .firefox {
-	.chrome-only {
+	.chrome-only,
+	.no-firefox {
 		display: none;
 	}
 	.window {
