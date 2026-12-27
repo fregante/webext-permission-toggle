@@ -179,14 +179,14 @@ footer a {
 	}
 	10%,
 	80% {
-		background-color: #ddd;
+		background-color: var(--highlight-color, #ddd);
 	}
 	80.1%,
 	90% {
 		background-color: #ddd0;
 	}
 	90.1% {
-		background-color: #ddd;
+		background-color: var(--highlight-color, #ddd);
 	}
 }
 
@@ -231,4 +231,94 @@ footer a {
 	.separator {
 		background-color: #5e5e5e;
 	}
+}
+
+/* Firefox */
+html:not(.firefox) .firefox-only,
+.firefox .chrome-only {
+	display: none;
+}
+.firefox .window {
+	--highlight-color: light-dark(#75669f40, #b6aad940);
+	--border-color: light-dark(#180e3026, #f2f0f826);
+	--toolbox-gradient: linear-gradient(96deg, light-dark(#eaddff80, #3e315f80) 40%, light-dark(#ffdbc580, #701c0780));
+	color-scheme: light dark;
+	color: light-dark(#180e30, #f2f0f8);
+	background-color: light-dark(#fff, #121114);
+}
+.firefox .titlebar {
+	border-top-color: transparent;
+	background: var(--toolbox-gradient) light-dark(#fff, #252428);
+}
+.firefox .titlebar::before {
+	content: 'example.com';
+	display: block;
+	width: 110px;
+	margin: 5px 0 0 45px;
+	padding: 0 12px;
+	font-size: 12px;
+	line-height: 30px;
+	border: solid 1px transparent;
+	border-radius: 16px;
+	background:
+		linear-gradient(light-dark(#fff, #171519) 0 0) padding-box,
+		linear-gradient(96deg, #b89cff 20%, #ff9565 80%) border-box;
+}
+.firefox .toolbar {
+	background: linear-gradient(light-dark(#fff6, #0003) 0 0), var(--toolbox-gradient) light-dark(#fff, #252428);
+	border-bottom-color: var(--border-color);
+	border-radius: 0;
+	padding-right: 6px;
+}
+.firefox .urlbar {
+	height: 32px;
+	border-radius: 0 16px 16px 0;
+	background-color: light-dark(#fff9, #0003);
+}
+.firefox .button-group {
+	margin-left: 5px;
+	box-shadow: none;
+}
+.firefox .button {
+	width: 32px;
+	height: 32px;
+}
+.firefox .button:not(:first-child) {
+	margin-left: 4px;
+}
+.firefox .button.focused {
+	background-color: var(--highlight-color);
+}
+.firefox .button svg {
+	color: light-dark(#75669f, #e7e1f8);
+}
+.firefox .menu {
+	padding: 4px;
+	background-color: light-dark(#fff, #171519);
+	border: solid 1px var(--border-color);
+	border-radius: 12px;
+	outline: none;
+}
+.firefox .menuitem {
+	position: relative;
+	padding: 5px 12px 5px 28px;
+	border-radius: 8px;
+}
+.firefox .menuitem.checked::before {
+	content: '✓';
+	position: absolute;
+	left: 10px;
+}
+.firefox .menuitem.radio.checked::before {
+	content: '•';
+}
+.firefox .menuitem.disabled {
+	opacity: 50%;
+}
+.firefox .menuitem.focused {
+	background-color: var(--highlight-color);
+}
+.firefox .separator {
+	border-width: 4px 8px;
+	background-color: var(--border-color);
 }

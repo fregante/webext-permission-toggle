@@ -43,17 +43,40 @@
 							</svg>
 						</div>
 					</div>
-					<div class="button">
+					<div class="button chrome-only">
 						<img src="user.svg" alt="" />
 					</div>
-					<div class="button">
+					<div class="button chrome-only">
 						<svg fill="currentColor" height="20" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg">
 							<path
 								d="m12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z" />
 						</svg>
 					</div>
+					<div class="button firefox-only">
+						<svg height="16" width="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+							<path d="M2 3.5h12M2 8h12M2 12.5h12" fill="none" stroke="currentColor" stroke-width="1.5"
+								stroke-linecap="round" />
+						</svg>
+					</div>
 				</div>
-				<div class="menu">
+				<div class="menu firefox-only">
+					<div class="menuitem focused">
+						Enable <span class="extname">My Extension</span> on this domain
+					</div>
+					<div class="separator"></div>
+					<div class="menuitem disabled">Extension Can Read and Change Data:</div>
+					<div class="menuitem radio checked">Only When Clicked</div>
+					<div class="menuitem">Always Allow on example.com</div>
+					<div class="separator"></div>
+					<div class="menuitem">Manage Extension</div>
+					<div class="menuitem">Remove Extension</div>
+					<div class="menuitem">Report Extension</div>
+					<div class="separator"></div>
+					<div class="menuitem checked">Pin to Toolbar</div>
+					<div class="separator"></div>
+					<div class="menuitem">Customize Toolbar…</div>
+				</div>
+				<div class="menu chrome-only">
 					<div class="menuitem"><span class="extname">My Extension</span></div>
 					<div class="separator"></div>
 					<div class="menuitem focused">
@@ -79,6 +102,10 @@
 			</p>
 		</footer>
 		<script>
+			if (navigator.userAgent.includes('Firefox/')) {
+				document.documentElement.classList.add('firefox');
+			}
+
 			const options = new URLSearchParams(location.search);
 			const name = options.get('name');
 			if (name) {
