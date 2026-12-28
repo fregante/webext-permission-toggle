@@ -1,4 +1,4 @@
-import {isBackground} from 'webext-detect';
+import {isBackground, isFirefox} from 'webext-detect';
 import {isUrlPermittedByManifest} from 'webext-permissions';
 import {getMatchingPatterns} from 'webext-patterns';
 import createContextMenu, {notifyOfMissingPermissions} from 'webext-tools/create-context-menu.js';
@@ -226,6 +226,11 @@ export default function addPermissionToggle(options?: Options): void {
 
 	if (globalOptions) {
 		throw new Error('webext-permission-toggle can only be initialized once');
+	}
+
+	// Firefox already offers "Always Allow on HOST" in the action's context menu
+	if (isFirefox()) {
+		return;
 	}
 
 	if (!chrome.contextMenus) {
