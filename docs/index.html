@@ -14,8 +14,11 @@
 		</h1>
 		<ol>
 			<li>Right-click on the extension’s toolbar icon</li>
-			<li>Click on <em>"Enable <span class="extname">&lt;My Extension&gt;</span> on this domain"</em></li>
-			<li>Accept the new permissions</li>
+			<li>
+				<span class="no-firefox">Click on <em>"Enable <span class="extname">&lt;My Extension&gt;</span> on this domain"</em></span>
+				<span class="firefox-only">Click on <em>"Always Allow on this domain"</em></span>
+			</li>
+			<li class="no-firefox">Accept the new permissions</li>
 			<li>Done! It should look like this:</li>
 		</ol>
 
@@ -89,13 +92,9 @@
 					<div class="menuitem">Customize Toolbar…</div>
 				</div>
 				<div class="menu firefox-only">
-					<div class="menuitem focused">
-						Enable <span class="extname">My Extension</span> on this domain
-					</div>
-					<div class="separator"></div>
 					<div class="menuitem disabled">Extension Can Read and Change Data:</div>
 					<div class="menuitem radio checked">Only When Clicked</div>
-					<div class="menuitem">Always Allow on example.com</div>
+					<div class="menuitem focused">Always Allow on example.com</div>
 					<div class="separator"></div>
 					<div class="menuitem">Manage Extension</div>
 					<div class="menuitem">Remove Extension</div>
